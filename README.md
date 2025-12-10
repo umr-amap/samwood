@@ -13,7 +13,7 @@ It uses [SAM2 (Segment Anything Model 2)](https://arxiv.org/abs/2408.00714), a s
 To install, you can use the following command
 
 ```
-pip install git+https//
+pip install git+https//github.com/umr-amap/samwood.git
 ```
 
 
