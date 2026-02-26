@@ -38,6 +38,8 @@ def parse_arguments():
                         help='Output directory where results (CSV, masks, etc.) will be saved')
     parser.add_argument('--size_threshold', type=int, required=False, default=10_000,
                         help='hyperparameter for maximum size to segment cells in px')
+    parser.add_argument('--model_path', type=str, required=False, default='./checkpoints/sam2.1_hiera_small.pt',
+                        help='Path to the pre-trained SAM2 model (see https://github.com/facebookresearch/sam2/)')
     return parser.parse_args()
  
 class TilingDataset(Dataset):
@@ -175,8 +177,8 @@ def segment_cells(args):
         writer.writerow(["Image_Name", "Mask_ID", "Centroid_X", "Centroid_Y", "Area", "Equivalent_Diameter"])
 
     # Load SAM2
-    checkpoint = "/home/killian/sam2/checkpoints/sam2.1_hiera_small.pt"
-    model_cfg = "configs/sam2.1/sam2.1_hiera_s.yaml"
+    checkpoint = args.model_path
+    model_cfg = "../sam2/configs/sam2.1/sam2.1_hiera_s.yaml"
 
     sam2 = build_sam2(model_cfg, checkpoint, device="cuda", apply_postprocessing=False)
     
@@ -288,4 +290,4 @@ def segment_cells(args):
 if __name__ == "__main__":
     
     args = parse_arguments()
-    segment_cells
+    segment_cells(args)
