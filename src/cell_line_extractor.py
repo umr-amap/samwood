@@ -270,12 +270,12 @@ def cell_line_extraction(args):
 
             # Data collection
             fig, axs = plt.subplots(1,3,figsize=(15,5))
-            axs[0].imshow(binw, cmap='gray'); axs[0].set_title('Masque Binaire'); axs[0].axis('off')
+            axs[0].imshow(binw, cmap='gray'); axs[0].set_title('Binary mask'); axs[0].axis('off')
             axs[1].imshow(np.zeros_like(binw), cmap='gray');
             for cnt in contours:
                 axs[1].plot(cnt[:,0,0], cnt[:,0,1], color='lime', linewidth=1)
             axs[1].scatter(coords[:,0], coords[:,1], color='red', s=10);
-            axs[1].set_title('Centroïdes + Liens'); axs[1].axis('off')
+            axs[1].set_title('Centroid and graph'); axs[1].axis('off')
 
             overlay = np.zeros((*binw.shape,3), dtype=np.uint8)
             norm = Normalize(vmax=max(scores), vmin=min(scores))
@@ -296,7 +296,7 @@ def cell_line_extraction(args):
                         break
             axs[2].imshow(cv2.addWeighted(cv2.cvtColor(binw.astype(np.uint8)*255,cv2.COLOR_GRAY2RGB),0.3,overlay,0.7,0))
             axs[2].plot([coords[i][0] for i in ordered],[coords[i][1] for i in ordered],color='red',linewidth=2,marker='o')
-            axs[2].set_title('Files Cellulaires Colorées'); axs[2].axis('off')
+            axs[2].set_title('Cell files'); axs[2].axis('off')
             plot_path = os.path.join(plots_dir, f"{specimen}_{tile}_plot.png")
             plt.tight_layout(); plt.savefig(plot_path, dpi=300); plt.close(fig)
             
@@ -328,11 +328,11 @@ def cell_line_extraction(args):
         df_out.sort_values(['Tile_ID','File_ID','Order'], inplace=True)
         output_csv = os.path.join(csv_dir, f'results_{specimen}.csv')
         df_out.to_csv(output_csv, index=False)
-        print(f"Fichier final enregistré sous : {output_csv}")
+        print(f"Final output : {output_csv}")
 
     return
 
 if __name__ == "__main__":
 
     args = parse_arguments()
-    cell_line_extraction
+    cell_line_extraction(args)
