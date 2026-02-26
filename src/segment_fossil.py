@@ -179,8 +179,9 @@ def segment_cells(args):
     # Load SAM2
     checkpoint = args.model_path
     model_cfg = "../sam2/configs/sam2.1/sam2.1_hiera_s.yaml"
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-    sam2 = build_sam2(model_cfg, checkpoint, device="cuda", apply_postprocessing=False)
+    sam2 = build_sam2(model_cfg, checkpoint, device=device, apply_postprocessing=False)
     
     #Hyperparametres for SAM2
     model = SAM2AutomaticMaskGenerator(
