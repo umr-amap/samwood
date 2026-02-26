@@ -12,7 +12,11 @@ It uses [SAM2 (Segment Anything Model 2)](https://arxiv.org/abs/2408.00714), a s
 
 ### Dependencies installation
 
-We rely on some dependencies, mostly `sam2` for the deep learning segmentation, `opencv-python` and `tifffile` for image handling and `matplotlib` for plots.
+We rely on some dependencies :
+ - `sam2` for the deep learning segmentation, 
+ - `opencv-python` and `tifffile` for image handling,
+ - `scipy` and `pandas` for cell lines graph analysis,
+ - `matplotlib` as an optional dependency for plots.
 
 Please check [sam2 documentation](https://github.com/facebookresearch/sam2/?tab=readme-ov-file) for sam2 installation instructions.
 
@@ -29,19 +33,14 @@ pip install git+https//github.com/umr-amap/samwood.git
 
 To work, samwood must find the sam2 model config and corresponding weights. By default, the script will search for a `./sam2` path within this project but you can provide another path.
 You also need to provide an input path and output path. 
+The script assumes your images are `.tif` files.
 
 ```
-python src/segment_fossil.py -i path/to/your/tiff/images -o output/path
+python src/segment_fossil.py -i path/to/your/tiff/images -o path/to/output/directory
 ```
 
 ## Create connection graph and identify cell lines
 
 ```
-python src/cell_line_extractor.py
-```
-
-## Export results to .csv
-
-```
-python src/segment_fossil.py
+python src/cell_line_extractor.py -i path/to/previous/output/directory
 ```
